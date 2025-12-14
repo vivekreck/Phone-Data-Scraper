@@ -109,7 +109,7 @@ app.post('/api/scrape', async (req, res) => {
 
             await new Promise(resolve => setTimeout(resolve, 100));
 
-            const data = await fetchPhoneData(phoneNumber, apiKey);
+            const data = await fetchPhoneData(formattedPhone, apiKey);
 
             if (data.error) {
                 results.failed.push({
@@ -132,7 +132,7 @@ app.post('/api/scrape', async (req, res) => {
             }
 
             processedCount++;
-            
+
             // Send progress update every 10 requests
             if (processedCount % 10 === 0) {
                 res.write(`data: ${JSON.stringify({
